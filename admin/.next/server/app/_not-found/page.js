@@ -1,0 +1,13 @@
+var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/_not-found/page.js")
+R.c("server/chunks/ssr/[root-of-the-server]__be41cc3a._.js")
+R.c("server/chunks/ssr/0271e_next_dist_3b2846fd._.js")
+R.c("server/chunks/ssr/0271e_next_dist_esm_build_templates_app-page_d97fb288.js")
+R.c("server/chunks/ssr/[root-of-the-server]__45e293e0._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__99714276._.js")
+R.c("server/chunks/ssr/0271e_next_dist_6873de06._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__60479f51._.js")
+R.c("server/chunks/ssr/0271e_next_dist_client_components_1f560b93._.js")
+R.c("server/chunks/ssr/0271e_next_dist_client_components_builtin_forbidden_2aa06644.js")
+R.c("server/chunks/ssr/Roomhub-N-main_admin__next-internal_server_app__not-found_page_actions_285808e0.js")
+R.m(53987)
+module.exports=R.m(53987).exports

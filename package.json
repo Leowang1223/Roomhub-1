@@ -1,0 +1,21 @@
+{
+  "name": "roomhub-n-main",
+  "private": true,
+  "workspaces": [
+    "roomhub",
+    "admin",
+    "crawler"
+  ],
+  "scripts": {
+    "dev": "cross-env TURBOPACK=0 npm run dev --workspace roomhub",
+    "dev:admin": "cross-env TURBOPACK=0 npm run dev --workspace admin",
+    "build": "cross-env TURBOPACK=0 npm run build --workspace roomhub",
+    "build:admin": "cross-env TURBOPACK=0 npm run build --workspace admin",
+    "start": "cross-env TURBOPACK=0 npm run start --workspace roomhub",
+    "start:admin": "cross-env TURBOPACK=0 npm run start --workspace admin",
+    "lint": "npm run lint --workspace roomhub"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
+  }
+}

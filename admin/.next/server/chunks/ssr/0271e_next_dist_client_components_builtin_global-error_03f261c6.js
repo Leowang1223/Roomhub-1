@@ -1,0 +1,3 @@
+module.exports=[25912,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(95790);a.n(d("[project]/Roomhub-N-main/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},8331,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(95790);a.n(d("[project]/Roomhub-N-main/node_modules/next/dist/client/components/builtin/global-error.js"))},49224,a=>{"use strict";a.i(25912);var b=a.i(8331);a.n(b)}];
+
+//# sourceMappingURL=0271e_next_dist_client_components_builtin_global-error_03f261c6.js.map

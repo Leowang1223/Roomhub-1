@@ -1,0 +1,40 @@
+[00:00:01.075] Server  LOG      ✓ Ready in 761ms
+[00:00:09.840] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:10.114] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <LoadingBoundary name="/" loading={null}>
+      <HTTPAccessFallbackBoundary notFound={<SegmentViewNode>} forbidden={undefined} unauthorized={undefined}>
+        <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<SegmentViewNode>} forbidden={undefined} ...>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{lazyData:null, ...}} segmentPath={[...]} ...>
+                <SegmentViewNode type="page" pagePath="/Roomhub-N...">
+                  <SegmentTrieNode>
+                  <ClientPageRoot Component={function AdminDashboard} serverProvidedParams={{...}}>
+                    <AdminDashboard params={Promise} searchParams={Promise}>
+                      <div className="dashboard">
+                        <header>
+                          <div>
+                            <h1>
+                            <p>
+                            <div className="badge">
++                             2025/11/15 12:04:30
+-                             2025/11/15 12:04:29
+                              ...
+                          ...
+                        ...
+                ...
+              ...
+
+[00:01:09.555] Server  LOG      ✓ Compiled in 22ms

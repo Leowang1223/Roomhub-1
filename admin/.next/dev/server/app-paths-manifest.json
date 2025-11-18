@@ -1,0 +1,4 @@
+{
+  "/api/crawler/products/route": "app/api/crawler/products/route.js",
+  "/page": "app/page.js"
+}

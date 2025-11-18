@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npx create-react-app roomhub)",
+      "Bash(taskkill:*)",
+      "Bash(nul)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(tasklist:*)",
+      "Bash(del \"c:\\Users\\ai519\\Desktop\\Roomhub\\roomhub\\.next\\dev\\lock\")",
+      "Bash(git add:*)",
+      "Bash(dir /s /b)",
+      "Bash(dir:*)",
+      "Bash(find:*)",
+      "Bash(npm install:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
