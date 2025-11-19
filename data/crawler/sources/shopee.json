@@ -1,0 +1,35 @@
+[
+  {
+    "id": "shopee-minimal-bed",
+    "title": "極簡風實木雙人床架",
+    "price": 4200,
+    "currency": "TWD",
+    "category": "Bed",
+    "url": "https://shopee.tw/product/123456/987654321/",
+    "images": [
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600",
+      "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600"
+    ],
+    "description": "北歐極簡風格床架，採用胡桃木框架與透氣亞麻布床頭，附四個收納抽屜，寬160cm、高110cm、深205cm。",
+    "materials": "胡桃木, 亞麻布, 鋼製支撐",
+    "dimensions": "寬 160 公分 x 深 205 公分 x 高 110 公分",
+    "rating": 4.4,
+    "features": ["附抽屜收納", "床板加強支撐", "一年保固"]
+  },
+  {
+    "id": "shopee-industrial-desk",
+    "title": "工業風加大工作桌",
+    "price": 2890,
+    "currency": "TWD",
+    "category": "Table",
+    "url": "https://shopee.tw/product/222222/333333333/",
+    "images": [
+      "https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=600"
+    ],
+    "description": "120x60x75cm 工業風工作桌，金屬骨架搭配橡木桌面，可承重120kg，適合書房或工作室。",
+    "materials": "碳鋼骨架, 橡木貼皮, 防刮塗層",
+    "dimensions": "長120cm x 寬60cm x 高75cm",
+    "rating": 4.2,
+    "features": ["加強橫桿", "可調整腳墊", "表面耐刮"]
+  }
+]

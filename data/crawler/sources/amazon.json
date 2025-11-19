@@ -1,0 +1,34 @@
+[
+  {
+    "id": "amazon-marble-coffee-table",
+    "title": "Modern Faux Marble Coffee Table",
+    "price": 259,
+    "currency": "USD",
+    "category": "Table",
+    "url": "https://www.amazon.com/dp/B0B8RWN5MY",
+    "images": [
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=600"
+    ],
+    "description": "Round faux-marble coffee table with tempered glass shelf. Diameter 90 cm, height 45 cm.",
+    "materials": "Tempered glass, faux Carrara marble, powder-coated steel",
+    "dimensions": "Diameter 90 cm x Height 45 cm",
+    "rating": 4.1,
+    "features": ["Two-tier storage", "Water-resistant finish", "Tool-free assembly"]
+  },
+  {
+    "id": "amazon-ergonomic-chair",
+    "title": "Ergonomic Mesh Office Chair",
+    "price": 349,
+    "currency": "USD",
+    "category": "Chair",
+    "url": "https://www.amazon.com/dp/B07HFCZLLR",
+    "images": [
+      "https://images.unsplash.com/photo-1503602642458-232111445657?w=600"
+    ],
+    "description": "Adjustable office chair with lumbar support, headrest and breathable mesh. Seat width 52 cm, depth 50 cm, height 120 cm.",
+    "materials": "Mesh fabric, nylon frame, aluminum base",
+    "dimensions": "Seat width 52 cm; Seat depth 50 cm; Chair height 120 cm",
+    "rating": 4.3,
+    "features": ["4D armrests", "Class-4 gas lift", "BIFMA certified"]
+  }
+]

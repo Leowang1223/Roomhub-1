@@ -1,0 +1,16 @@
+臨時測試方案 - 請手動修改 lib/nanoBanana.ts:
+
+將第 5-6 行:
+```typescript
+const API_KEY = process.env.NANO_BANANA_API_KEY
+const API_URL = process.env.NANO_BANANA_API_URL || 'https://api.nanobanana.com/v1'
+```
+
+暫時改為:
+```typescript
+const API_KEY = 'gen-lang-client-0724514097'  // 硬編碼測試
+const API_URL = 'https://api.nanobanana.com/v1'
+```
+
+這樣可以確認 API 功能是否正常。
+測試完成後記得改回來使用環境變數！

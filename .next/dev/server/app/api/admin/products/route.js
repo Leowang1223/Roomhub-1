@@ -1,0 +1,10 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/admin/products/route.js")
+R.c("server/chunks/node_modules_next_981943c3._.js")
+R.c("server/chunks/node_modules_next-auth_b9efd365._.js")
+R.c("server/chunks/node_modules_openid-client_d15f72b3._.js")
+R.c("server/chunks/node_modules_jose_dist_node_cjs_bd88468e._.js")
+R.c("server/chunks/node_modules_dd5b04d8._.js")
+R.c("server/chunks/[root-of-the-server]__85a3aa99._.js")
+R.c("server/chunks/_next-internal_server_app_api_admin_products_route_actions_d5c72fbf.js")
+R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/admin/products/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/admin/products/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

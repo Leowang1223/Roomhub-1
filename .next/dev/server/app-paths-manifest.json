@@ -1,0 +1,9 @@
+{
+  "/admin/products/page": "app/admin/products/page.js",
+  "/api/admin/products/[id]/route": "app/api/admin/products/[id]/route.js",
+  "/api/admin/products/route": "app/api/admin/products/route.js",
+  "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",
+  "/api/crawler/run/route": "app/api/crawler/run/route.js",
+  "/api/products/route": "app/api/products/route.js",
+  "/page": "app/page.js"
+}

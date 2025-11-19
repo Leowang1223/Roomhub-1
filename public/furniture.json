@@ -1,0 +1,475 @@
+[
+  {
+    "id": 1,
+    "name": "Scandinavian Oak Dining Table",
+    "category": "Table",
+    "price": 899,
+    "rating": 4.8,
+    "imageUrl": "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&h=800&fit=crop",
+      "https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?w=800&h=800&fit=crop"
+    ],
+    "description": "A beautiful handcrafted oak dining table with clean Scandinavian design",
+    "features": [
+      "Solid oak wood construction",
+      "Seats 6-8 people comfortably",
+      "Natural oil finish",
+      "Easy assembly"
+    ],
+    "officialUrl": "https://example.com/table-001"
+  },
+  {
+    "id": 2,
+    "name": "Modern Gray Velvet Sofa",
+    "category": "Sofa",
+    "price": 1299,
+    "rating": 4.9,
+    "imageUrl": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&h=800&fit=crop",
+      "https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=800&h=800&fit=crop"
+    ],
+    "description": "Luxurious velvet sofa with deep seating and modern silhouette",
+    "features": [
+      "Premium gray velvet upholstery",
+      "Hardwood frame",
+      "Reversible cushions",
+      "3-seater design"
+    ],
+    "officialUrl": "https://example.com/sofa-002",
+    "isExclusive": true
+  },
+  {
+    "id": 3,
+    "name": "Mid-Century Walnut Dresser",
+    "category": "Dressers",
+    "price": 749,
+    "rating": 4.7,
+    "imageUrl": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&h=800&fit=crop"
+    ],
+    "description": "Classic mid-century modern dresser with smooth-gliding drawers",
+    "features": [
+      "Walnut wood veneer",
+      "6 spacious drawers",
+      "Angled legs",
+      "Brass hardware"
+    ],
+    "officialUrl": "https://example.com/dresser-003",
+    "discount": 25
+  },
+  {
+    "id": 4,
+    "name": "Eames Style Dining Chair",
+    "category": "Chair",
+    "price": 199,
+    "rating": 4.6,
+    "imageUrl": "https://images.unsplash.com/photo-1503602642458-232111445657?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1503602642458-232111445657?w=800&h=800&fit=crop"
+    ],
+    "description": "Iconic mid-century modern chair with molded plastic seat",
+    "features": [
+      "Molded plastic seat",
+      "Wood dowel legs",
+      "Ergonomic design",
+      "Multiple color options"
+    ],
+    "officialUrl": "https://example.com/chair-004"
+  },
+  {
+    "id": 5,
+    "name": "Platform Bed with Headboard",
+    "category": "Bed",
+    "price": 1599,
+    "rating": 4.8,
+    "imageUrl": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&h=800&fit=crop",
+      "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&h=800&fit=crop"
+    ],
+    "description": "Elegant upholstered platform bed with tufted headboard",
+    "features": [
+      "Linen upholstery",
+      "Button-tufted headboard",
+      "Solid wood slats included",
+      "Queen size"
+    ],
+    "officialUrl": "https://example.com/bed-005",
+    "discount": 30
+  },
+  {
+    "id": 6,
+    "name": "Arc Floor Lamp",
+    "category": "Lamps",
+    "price": 349,
+    "rating": 4.5,
+    "imageUrl": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&h=800&fit=crop"
+    ],
+    "description": "Dramatic arc floor lamp with marble base",
+    "features": [
+      "Adjustable arc arm",
+      "Marble base for stability",
+      "Brass finish",
+      "Compatible with LED bulbs"
+    ],
+    "officialUrl": "https://example.com/lamp-006"
+  },
+  {
+    "id": 7,
+    "name": "Wireless Speaker Set",
+    "category": "Speakers",
+    "price": 499,
+    "rating": 4.9,
+    "imageUrl": "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=800&h=800&fit=crop"
+    ],
+    "description": "Premium wireless speakers with rich, room-filling sound",
+    "features": [
+      "360-degree sound",
+      "Bluetooth 5.0",
+      "12-hour battery life",
+      "Water-resistant"
+    ],
+    "officialUrl": "https://example.com/speaker-007",
+    "isExclusive": true
+  },
+  {
+    "id": 8,
+    "name": "Leather Accent Chair",
+    "category": "Chair",
+    "price": 699,
+    "rating": 4.7,
+    "imageUrl": "https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=800&h=800&fit=crop"
+    ],
+    "description": "Sophisticated leather accent chair with metal frame",
+    "features": [
+      "Top-grain leather",
+      "Powder-coated steel frame",
+      "Deep seat cushion",
+      "Modern industrial style"
+    ],
+    "officialUrl": "https://example.com/chair-008",
+    "discount": 20
+  },
+  {
+    "id": 9,
+    "name": "Glass Coffee Table",
+    "category": "Table",
+    "price": 449,
+    "rating": 4.4,
+    "imageUrl": "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&h=800&fit=crop"
+    ],
+    "description": "Contemporary glass coffee table with chrome base",
+    "features": [
+      "Tempered glass top",
+      "Chrome-plated base",
+      "Easy to clean",
+      "Minimalist design"
+    ],
+    "officialUrl": "https://example.com/table-009"
+  },
+  {
+    "id": 10,
+    "name": "Tufted Storage Ottoman",
+    "category": "Others",
+    "price": 299,
+    "rating": 4.6,
+    "imageUrl": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&h=800&fit=crop"
+    ],
+    "description": "Versatile storage ottoman with button tufting",
+    "features": [
+      "Hidden storage compartment",
+      "Button-tufted top",
+      "Velvet upholstery",
+      "Serves as extra seating"
+    ],
+    "officialUrl": "https://example.com/ottoman-010",
+    "discount": 50
+  },
+  {
+    "id": 11,
+    "name": "Minimalist Pendant Light",
+    "category": "Lamps",
+    "price": 179,
+    "rating": 4.5,
+    "imageUrl": "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800&h=800&fit=crop"
+    ],
+    "description": "Elegant glass pendant light with brass hardware",
+    "features": [
+      "Hand-blown glass shade",
+      "Adjustable cord length",
+      "Brass socket",
+      "Dimmable compatible"
+    ],
+    "officialUrl": "https://example.com/lamp-011"
+  },
+  {
+    "id": 12,
+    "name": "Modular Sectional Sofa",
+    "category": "Sofa",
+    "price": 2199,
+    "rating": 4.9,
+    "imageUrl": "https://images.unsplash.com/photo-1550581190-9c1c48d21d6c?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1550581190-9c1c48d21d6c?w=800&h=800&fit=crop"
+    ],
+    "description": "Customizable modular sectional for flexible living spaces",
+    "features": [
+      "Modular configuration",
+      "Stain-resistant fabric",
+      "Removable covers",
+      "Low-profile design"
+    ],
+    "officialUrl": "https://example.com/sofa-012",
+    "discount": 35
+  },
+  {
+    "id": 13,
+    "name": "Industrial Metal Bookshelf",
+    "category": "Dressers",
+    "price": 549,
+    "rating": 4.6,
+    "imageUrl": "https://images.unsplash.com/photo-1594620302200-9a762244a156?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1594620302200-9a762244a156?w=800&h=800&fit=crop"
+    ],
+    "description": "Open bookshelf with industrial metal frame",
+    "features": [
+      "5 shelves",
+      "Metal frame with wood shelves",
+      "Industrial style",
+      "Holds up to 200 lbs per shelf"
+    ],
+    "officialUrl": "https://example.com/shelf-013"
+  },
+  {
+    "id": 14,
+    "name": "Upholstered King Bed",
+    "category": "Bed",
+    "price": 1899,
+    "rating": 4.8,
+    "imageUrl": "https://images.unsplash.com/photo-1505693314120-0d443867891c?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1505693314120-0d443867891c?w=800&h=800&fit=crop"
+    ],
+    "description": "Luxurious king-size bed with wingback headboard",
+    "features": [
+      "Wingback headboard",
+      "Premium linen fabric",
+      "Nailhead trim details",
+      "King size"
+    ],
+    "officialUrl": "https://example.com/bed-014",
+    "discount": 40
+  },
+  {
+    "id": 15,
+    "name": "Swivel Office Chair",
+    "category": "Chair",
+    "price": 399,
+    "rating": 4.7,
+    "imageUrl": "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=800&h=800&fit=crop"
+    ],
+    "description": "Ergonomic office chair with premium leather",
+    "features": [
+      "Adjustable height",
+      "360-degree swivel",
+      "Lumbar support",
+      "Genuine leather"
+    ],
+    "officialUrl": "https://example.com/chair-015"
+  },
+  {
+    "id": 16,
+    "name": "Marble Console Table",
+    "category": "Table",
+    "price": 849,
+    "rating": 4.8,
+    "imageUrl": "https://images.unsplash.com/photo-1600494603989-9650cf6ddd3d?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1600494603989-9650cf6ddd3d?w=800&h=800&fit=crop"
+    ],
+    "description": "Elegant marble-top console with gold base",
+    "features": [
+      "Genuine marble top",
+      "Gold-finished metal base",
+      "Perfect for entryways",
+      "Modern luxury design"
+    ],
+    "officialUrl": "https://example.com/table-016",
+    "discount": 25
+  },
+  {
+    "id": 17,
+    "name": "Table Lamp Set",
+    "category": "Lamps",
+    "price": 229,
+    "rating": 4.4,
+    "imageUrl": "https://images.unsplash.com/photo-1534105615202-a608a23ffb77?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1534105615202-a608a23ffb77?w=800&h=800&fit=crop"
+    ],
+    "description": "Set of two ceramic table lamps with linen shades",
+    "features": [
+      "Ceramic base",
+      "Linen drum shades",
+      "Set of 2",
+      "Perfect for bedside tables"
+    ],
+    "officialUrl": "https://example.com/lamp-017"
+  },
+  {
+    "id": 18,
+    "name": "Smart Soundbar",
+    "category": "Speakers",
+    "price": 699,
+    "rating": 4.9,
+    "imageUrl": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=800&fit=crop"
+    ],
+    "description": "Premium soundbar with Dolby Atmos support",
+    "features": [
+      "Dolby Atmos technology",
+      "Voice assistant compatible",
+      "Wireless subwoofer included",
+      "HDMI eARC support"
+    ],
+    "officialUrl": "https://example.com/speaker-018"
+  },
+  {
+    "id": 19,
+    "name": "Solid Wood Sideboard",
+    "category": "Dressers",
+    "price": 1249,
+    "rating": 4.8,
+    "imageUrl": "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=800&h=800&fit=crop"
+    ],
+    "description": "Handcrafted sideboard with sliding barn doors",
+    "features": [
+      "Solid acacia wood",
+      "Sliding barn door design",
+      "3 interior shelves",
+      "Rustic modern style"
+    ],
+    "officialUrl": "https://example.com/sideboard-019",
+    "discount": 30
+  },
+  {
+    "id": 20,
+    "name": "Velvet Accent Chair",
+    "category": "Chair",
+    "price": 599,
+    "rating": 4.7,
+    "imageUrl": "https://images.unsplash.com/photo-1519961655-92c0d4f8f6b0?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1519961655-92c0d4f8f6b0?w=800&h=800&fit=crop"
+    ],
+    "description": "Luxurious velvet chair with channel tufting",
+    "features": [
+      "Channel tufted backrest",
+      "Velvet upholstery",
+      "Gold metal legs",
+      "360-degree swivel"
+    ],
+    "officialUrl": "https://example.com/chair-020",
+    "isExclusive": true,
+    "discount": 60
+  },
+  {
+    "id": 21,
+    "name": "Rattan Pendant Light",
+    "category": "Lamps",
+    "price": 159,
+    "rating": 4.5,
+    "imageUrl": "https://images.unsplash.com/photo-1565087166220-a0ad2d798c3b?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1565087166220-a0ad2d798c3b?w=800&h=800&fit=crop"
+    ],
+    "description": "Bohemian-style woven rattan pendant light",
+    "features": [
+      "Handwoven rattan shade",
+      "Natural material",
+      "Bohemian style",
+      "Energy efficient"
+    ],
+    "officialUrl": "https://example.com/lamp-021"
+  },
+  {
+    "id": 22,
+    "name": "Storage Bed Frame",
+    "category": "Bed",
+    "price": 1399,
+    "rating": 4.6,
+    "imageUrl": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&h=800&fit=crop"
+    ],
+    "description": "Platform bed with built-in storage drawers",
+    "features": [
+      "4 storage drawers",
+      "No box spring needed",
+      "Solid wood construction",
+      "Full size"
+    ],
+    "officialUrl": "https://example.com/bed-022",
+    "discount": 55
+  },
+  {
+    "id": 23,
+    "name": "Decorative Wall Mirror",
+    "category": "Others",
+    "price": 199,
+    "rating": 4.5,
+    "imageUrl": "https://images.unsplash.com/photo-1618220179428-22790b461013?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1618220179428-22790b461013?w=800&h=800&fit=crop"
+    ],
+    "description": "Round mirror with brass frame and sunburst design",
+    "features": [
+      "Brass-finished frame",
+      "Sunburst design",
+      "36-inch diameter",
+      "Easy wall mounting"
+    ],
+    "officialUrl": "https://example.com/mirror-023"
+  },
+  {
+    "id": 24,
+    "name": "Vintage Area Rug",
+    "category": "Others",
+    "price": 399,
+    "rating": 4.7,
+    "imageUrl": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&h=600&fit=crop",
+    "images": [
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&h=800&fit=crop"
+    ],
+    "description": "Distressed vintage-style area rug",
+    "features": [
+      "Machine washable",
+      "Vintage Persian pattern",
+      "Low pile height",
+      "8x10 feet"
+    ],
+    "officialUrl": "https://example.com/rug-024",
+    "discount": 45
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ikea-vimle-chaise",
+    "title": "VIMLE 3-seat sofa with chaise",
+    "price": 1299,
+    "currency": "USD",
+    "category": "Sofa",
+    "url": "https://www.ikea.com/us/en/p/vimle-3-seat-sofa-with-chaise-gunnared-medium-gray-s29240225/",
+    "images": [
+      "https://www.ikea.com/us/en/images/products/vimle-3-seat-sofa-with-chaise-gunnared-medium-gray__0987381_pe817604_s5.jpg",
+      "https://www.ikea.com/us/en/images/products/vimle-3-seat-sofa-with-chaise-gunnared-medium-gray__0987378_pe817603_s5.jpg"
+    ],
+    "description": "Modular sofa with deep seats and removable covers. 331 cm wide, 98 cm deep, chaise 164 cm, 83 cm tall.",
+    "materials": "High-resilience foam, plywood frame, polyester fabric",
+    "dimensions": "Width: 331 cm; Depth: 98 cm; Height: 83 cm",
+    "rating": 4.6,
+    "features": ["Modular sections", "10-year warranty", "Removable cover"]
+  },
+  {
+    "id": "ikea-havsta-glass-cabinet",
+    "title": "HAVSTA glass-door cabinet",
+    "price": 899,
+    "currency": "USD",
+    "category": "Dressers",
+    "url": "https://www.ikea.com/us/en/p/havsta-glass-door-cabinet-gray-10396455/",
+    "images": [
+      "https://www.ikea.com/us/en/images/products/havsta-glass-door-cabinet-gray__0710146_pe727253_s5.jpg"
+    ],
+    "description": "Solid pine cabinet with glass doors for dining storage. 121 cm wide, 47 cm deep, 212 cm high.",
+    "materials": "Solid pine, tempered glass",
+    "dimensions": "Width: 121 cm; Depth: 47 cm; Height: 212 cm",
+    "rating": 4.5,
+    "features": ["Soft-closing doors", "Adjustable shelves", "Solid wood"]
+  }
+]
