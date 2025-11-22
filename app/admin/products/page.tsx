@@ -1,23 +1,25 @@
 'use client'
 
-// 商品管理後台 - 查看爬蟲資料、手動/批次上架
+// 商品管理後台 - 查看商品、手動上架/下架/刪除
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
+import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Image from 'next/image'
 import { formatPrice } from '@/lib/formatPrice'
 
 interface Product {
-  id: string
+  id: number
   title: string
   price: number
   currency: string
-  images: string
+  mainImageUrl: string
+  imagesJson: string
   category: string
   source: string
-  published: boolean
+  status: 'DRAFT' | 'APPROVED' | 'HIDDEN' | 'PENDING' | 'MAPPED' | 'REJECTED'
   publishedAt: string | null
   popularityScore: number
   durabilityRisk: number
@@ -30,8 +32,9 @@ interface Product {
 
 interface Stats {
   total: number
-  published: number
-  unpublished: number
+  approved: number
+  draft: number
+  hidden: number
 }
 
 export default function AdminProductsPage() {
@@ -39,10 +42,10 @@ export default function AdminProductsPage() {
   const { data: session, status } = useSession()
 
   const [products, setProducts] = useState<Product[]>([])
-  const [stats, setStats] = useState<Stats>({ total: 0, published: 0, unpublished: 0 })
+  const [stats, setStats] = useState<Stats>({ total: 0, approved: 0, draft: 0, hidden: 0 })
   const [loading, setLoading] = useState(true)
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
-  const [filter, setFilter] = useState<'all' | 'published' | 'unpublished'>('all')
+  const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set())
+  const [filter, setFilter] = useState<'all' | 'APPROVED' | 'DRAFT' | 'HIDDEN'>('all')
   const [search, setSearch] = useState('')
   const [processing, setProcessing] = useState(false)
 
@@ -57,10 +60,10 @@ export default function AdminProductsPage() {
   const loadProducts = async () => {
     setLoading(true)
     try {
-      const publishedParam = filter === 'all' ? '' : `&published=${filter === 'published'}`
+      const statusParam = filter === 'all' ? '' : `&status=${filter}`
       const searchParam = search ? `&search=${encodeURIComponent(search)}` : ''
 
-      const response = await fetch(`/api/admin/products?limit=100${publishedParam}${searchParam}`)
+      const response = await fetch(`/api/admin/products?limit=100${statusParam}${searchParam}`)
       const data = await response.json()
 
       if (data.success) {
@@ -90,7 +93,7 @@ export default function AdminProductsPage() {
   }
 
   // 切換單一選取
-  const toggleSelect = (id: string) => {
+  const toggleSelect = (id: number) => {
     const newSelected = new Set(selectedIds)
     if (newSelected.has(id)) {
       newSelected.delete(id)
@@ -100,14 +103,15 @@ export default function AdminProductsPage() {
     setSelectedIds(newSelected)
   }
 
-  // 批次上架/下架
-  const handleBatchAction = async (action: 'publish' | 'unpublish') => {
+  // 批次操作
+  const handleBatchAction = async (action: 'publish' | 'unpublish' | 'delete') => {
     if (selectedIds.size === 0) {
       alert('請先選擇商品')
       return
     }
 
-    if (!confirm(`確定要${action === 'publish' ? '上架' : '下架'} ${selectedIds.size} 個商品嗎？`)) {
+    const actionText = action === 'publish' ? '上架' : action === 'unpublish' ? '下架' : '刪除'
+    if (!confirm(`確定要${actionText} ${selectedIds.size} 個商品嗎？`)) {
       return
     }
 
@@ -141,13 +145,15 @@ export default function AdminProductsPage() {
 
   // 單一商品上架/下架
   const handleSingleToggle = async (product: Product) => {
+    const action = product.status === 'APPROVED' ? 'unpublish' : 'publish'
     setProcessing(true)
     try {
-      const response = await fetch(`/api/admin/products/${product.id}`, {
+      const response = await fetch('/api/admin/products', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          published: !product.published,
+          productIds: [product.id],
+          action,
         }),
       })
 
@@ -166,33 +172,49 @@ export default function AdminProductsPage() {
     }
   }
 
-  // 執行爬蟲
-  const runCrawler = async (source: string) => {
-    if (!confirm(`確定要執行 ${source} 爬蟲嗎？`)) {
+  // 刪除單一商品
+  const handleDelete = async (product: Product) => {
+    if (!confirm(`確定要刪除「${product.title}」嗎？此操作無法恢復！`)) {
       return
     }
 
     setProcessing(true)
     try {
-      const response = await fetch('/api/crawler/run', {
-        method: 'POST',
+      const response = await fetch('/api/admin/products', {
+        method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ source }),
+        body: JSON.stringify({
+          productIds: [product.id],
+          action: 'delete',
+        }),
       })
 
       const data = await response.json()
 
       if (data.success) {
-        alert(`爬蟲執行成功！\n新增: ${data.stats?.created || 0} 個\n更新: ${data.stats?.updated || 0} 個`)
+        alert('商品已刪除')
         loadProducts()
       } else {
-        alert(data.message || '爬蟲執行失敗')
+        alert(data.message || '刪除失敗')
       }
     } catch (error) {
-      console.error('爬蟲執行失敗:', error)
-      alert('爬蟲執行失敗，請稍後再試')
+      console.error('刪除失敗:', error)
+      alert('刪除失敗，請稍後再試')
     } finally {
       setProcessing(false)
+    }
+  }
+
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case 'APPROVED':
+        return { bg: 'bg-green-100', text: 'text-green-700', label: '已上架' }
+      case 'DRAFT':
+        return { bg: 'bg-gray-100', text: 'text-gray-600', label: '草稿' }
+      case 'HIDDEN':
+        return { bg: 'bg-orange-100', text: 'text-orange-700', label: '已下架' }
+      default:
+        return { bg: 'bg-gray-100', text: 'text-gray-600', label: status }
     }
   }
 
@@ -215,24 +237,36 @@ export default function AdminProductsPage() {
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">商品管理</h1>
-          <p className="text-gray-600">管理爬蟲商品資料、手動或批次上架</p>
+        <div className="mb-8 flex justify-between items-center">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">商品管理</h1>
+            <p className="text-gray-600">管理商品資料、手動上架或下架</p>
+          </div>
+          <Link
+            href="/admin/products/new"
+            className="px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
+          >
+            + 新增商品
+          </Link>
         </div>
 
         {/* 統計卡片 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <div className="bg-white rounded-lg shadow-sm p-6">
             <div className="text-sm text-gray-600 mb-1">總商品數</div>
             <div className="text-3xl font-bold text-gray-900">{stats.total}</div>
           </div>
           <div className="bg-green-50 rounded-lg shadow-sm p-6">
             <div className="text-sm text-green-600 mb-1">已上架</div>
-            <div className="text-3xl font-bold text-green-700">{stats.published}</div>
+            <div className="text-3xl font-bold text-green-700">{stats.approved}</div>
+          </div>
+          <div className="bg-gray-50 rounded-lg shadow-sm p-6 border">
+            <div className="text-sm text-gray-600 mb-1">草稿</div>
+            <div className="text-3xl font-bold text-gray-700">{stats.draft}</div>
           </div>
           <div className="bg-orange-50 rounded-lg shadow-sm p-6">
-            <div className="text-sm text-orange-600 mb-1">未上架</div>
-            <div className="text-3xl font-bold text-orange-700">{stats.unpublished}</div>
+            <div className="text-sm text-orange-600 mb-1">已下架</div>
+            <div className="text-3xl font-bold text-orange-700">{stats.hidden}</div>
           </div>
         </div>
 
@@ -263,9 +297,9 @@ export default function AdminProductsPage() {
                 全部
               </button>
               <button
-                onClick={() => setFilter('published')}
+                onClick={() => setFilter('APPROVED')}
                 className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                  filter === 'published'
+                  filter === 'APPROVED'
                     ? 'bg-green-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
@@ -273,25 +307,26 @@ export default function AdminProductsPage() {
                 已上架
               </button>
               <button
-                onClick={() => setFilter('unpublished')}
+                onClick={() => setFilter('DRAFT')}
                 className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                  filter === 'unpublished'
+                  filter === 'DRAFT'
+                    ? 'bg-gray-600 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                草稿
+              </button>
+              <button
+                onClick={() => setFilter('HIDDEN')}
+                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                  filter === 'HIDDEN'
                     ? 'bg-orange-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
-                未上架
+                已下架
               </button>
             </div>
-
-            {/* 爬蟲按鈕 */}
-            <button
-              onClick={() => runCrawler('mock')}
-              disabled={processing}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors disabled:bg-gray-400"
-            >
-              執行 Mock 爬蟲
-            </button>
           </div>
 
           {/* 批次操作 */}
@@ -315,6 +350,13 @@ export default function AdminProductsPage() {
                 >
                   批次下架
                 </button>
+                <button
+                  onClick={() => handleBatchAction('delete')}
+                  disabled={processing}
+                  className="px-4 py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors disabled:bg-gray-400"
+                >
+                  批次刪除
+                </button>
               </div>
             </div>
           )}
@@ -335,13 +377,19 @@ export default function AdminProductsPage() {
           {products.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-gray-500">沒有找到商品</p>
-              <p className="text-sm text-gray-400 mt-2">試試執行爬蟲或調整篩選條件</p>
+              <p className="text-sm text-gray-400 mt-2">試試調整篩選條件或新增商品</p>
+              <Link
+                href="/admin/products/new"
+                className="mt-4 inline-block px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+              >
+                新增第一個商品
+              </Link>
             </div>
           ) : (
             <div className="divide-y divide-gray-200">
               {products.map((product) => {
-                const images = JSON.parse(product.images)
-                const imageUrl = images[0] || '/placeholder.png'
+                const imageUrl = product.mainImageUrl || '/placeholder.png'
+                const badge = getStatusBadge(product.status)
 
                 return (
                   <div
@@ -377,7 +425,7 @@ export default function AdminProductsPage() {
                             <div className="flex items-center gap-3 text-sm text-gray-600">
                               <span>{product.category}</span>
                               <span>•</span>
-                              <span className="capitalize">{product.source}</span>
+                              <span className="capitalize">{product.source || 'manual'}</span>
                               <span>•</span>
                               <span>{formatPrice(product.price, product.currency)}</span>
                             </div>
@@ -385,23 +433,26 @@ export default function AdminProductsPage() {
 
                           {/* 狀態與操作 */}
                           <div className="flex items-center gap-3">
-                            <div className={`px-3 py-1 rounded-full text-xs font-medium ${
-                              product.published
-                                ? 'bg-green-100 text-green-700'
-                                : 'bg-gray-100 text-gray-600'
-                            }`}>
-                              {product.published ? '已上架' : '未上架'}
+                            <div className={`px-3 py-1 rounded-full text-xs font-medium ${badge.bg} ${badge.text}`}>
+                              {badge.label}
                             </div>
                             <button
                               onClick={() => handleSingleToggle(product)}
                               disabled={processing}
                               className={`px-4 py-1 text-sm rounded-lg font-medium transition-colors ${
-                                product.published
+                                product.status === 'APPROVED'
                                   ? 'bg-orange-100 text-orange-700 hover:bg-orange-200'
                                   : 'bg-green-100 text-green-700 hover:bg-green-200'
                               } disabled:opacity-50`}
                             >
-                              {product.published ? '下架' : '上架'}
+                              {product.status === 'APPROVED' ? '下架' : '上架'}
+                            </button>
+                            <button
+                              onClick={() => handleDelete(product)}
+                              disabled={processing}
+                              className="px-4 py-1 text-sm rounded-lg font-medium bg-red-100 text-red-700 hover:bg-red-200 transition-colors disabled:opacity-50"
+                            >
+                              刪除
                             </button>
                           </div>
                         </div>
@@ -414,23 +465,11 @@ export default function AdminProductsPage() {
                               {product.popularityScore?.toFixed(0) || 0}
                             </span>
                           </div>
-                          <div className="flex items-center gap-1">
-                            <span className="text-gray-500">耐用風險:</span>
-                            <span className="font-medium text-yellow-600">
-                              {product.durabilityRisk?.toFixed(0) || 0}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <span className="text-gray-500">運輸風險:</span>
-                            <span className="font-medium text-purple-600">
-                              {product.shippingRisk?.toFixed(0) || 0}
-                            </span>
-                          </div>
                           {product.rating > 0 && (
                             <div className="flex items-center gap-1">
                               <span className="text-gray-500">評分:</span>
                               <span className="font-medium text-orange-600">
-                                ⭐ {product.rating.toFixed(1)} ({product.reviews} 則)
+                                {product.rating.toFixed(1)} ({product.reviews} 則)
                               </span>
                             </div>
                           )}

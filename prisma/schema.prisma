@@ -1,16 +1,15 @@
 // RoomHub Prisma Schema
-// 包含使用者、AI 設計、訂單、購物車等資料模型
+// 包含使用者、AI 設計與商品後台模型
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
-// 使用者模型 (NextAuth 標準模型)
 model User {
   id            String    @id @default(cuid())
   name          String?
@@ -64,88 +63,83 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
-// AI 設計請求記錄
 model AIDesign {
   id          String   @id @default(cuid())
   userId      String
-  roomImageUrl String  // Cloudinary URL
+  roomImageUrl String
   style       String
-  colors      String   // 配色偏好 (JSON string)
+  colors      String
   budgetMin   Float
   budgetMax   Float
-  width       Float?   // 空間尺寸 (cm)
+  width       Float?
   height      Float?
   depth       Float?
-  spaceUsage  String   // 空間用途
+  spaceUsage  String
   createdAt   DateTime @default(now())
 
-  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  results      DesignResult[]
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  results DesignResult[]
 }
 
-// AI 設計生成結果
 model DesignResult {
-  id          String   @id @default(cuid())
-  designId    String
-  imageUrl    String   // 生成的設計圖 URL
-  variant     String   // 'budget' | 'standard' | 'premium'
-  resolution  String   // JSON: {width, height}
-  totalCost   Float
-  createdAt   DateTime @default(now())
+  id        String   @id @default(cuid())
+  designId  String
+  imageUrl  String
+  variant   String
+  resolution String
+  totalCost Float
+  createdAt DateTime @default(now())
 
-  design      AIDesign          @relation(fields: [designId], references: [id], onDelete: Cascade)
-  hotspots    FurnitureHotspot[]
+  design   AIDesign          @relation(fields: [designId], references: [id], onDelete: Cascade)
+  hotspots FurnitureHotspot[]
 }
 
-// 設計圖中的家具熱點
 model FurnitureHotspot {
-  id              String @id @default(cuid())
-  resultId        String
-  furnitureId     String  // 對應的家具 ID
-  positionX       Float   // 熱點位置 (百分比)
-  positionY       Float
-  budgetAltId     String? // -10% 替代品 ID
-  standardAltId   String? // 標準品 ID
-  premiumAltId    String? // +15% 替代品 ID
+  id            String  @id @default(cuid())
+  resultId      String
+  furnitureId   String
+  positionX     Float
+  positionY     Float
+  budgetAltId   String?
+  standardAltId String?
+  premiumAltId  String?
 
-  result          DesignResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+  result DesignResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
 }
 
-// 購物車
 model Cart {
   id        String   @id @default(cuid())
   userId    String   @unique
-  items     CartItem[]
   updatedAt DateTime @updatedAt
 
-  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items CartItem[]
 }
 
 model CartItem {
-  id          String @id @default(cuid())
+  id          String   @id @default(cuid())
   cartId      String
-  furnitureId String // 家具 ID
-  quantity    Int    @default(1)
+  furnitureId String
+  quantity    Int      @default(1)
   addedAt     DateTime @default(now())
 
-  cart        Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  cart Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
 }
 
-// 訂單
 model Order {
-  id              String   @id @default(cuid())
-  userId          String
-  orderNumber     String   @unique // 訂單編號
-  items           OrderItem[]
-  subtotal        Float
-  shippingCost    Float
-  totalPrice      Float
-  status          String   @default("completed") // 'pending' | 'completed' | 'cancelled'
-  shippingAddress String   // JSON 格式
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id             String   @id @default(cuid())
+  userId         String
+  orderNumber    String   @unique
+  subtotal       Float
+  shippingCost   Float
+  totalPrice     Float
+  status         String   @default("completed")
+  shippingAddress String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
-  user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items OrderItem[]
 }
 
 model OrderItem {
@@ -157,144 +151,151 @@ model OrderItem {
   quantity    Int
   imageUrl    String?
 
-  order       Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
 }
 
-// 最愛清單 (從 localStorage 遷移到 DB)
 model Favorite {
   id          String   @id @default(cuid())
   userId      String
   furnitureId String
   addedAt     DateTime @default(now())
 
-  user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, furnitureId])
 }
 
-// 商品資料表（擴充版：包含爬蟲與評分欄位）
-model Product {
-  id              String   @id @default(cuid())
-
-  // 基本資訊
-  title           String
-  price           Float
-  currency        String   @default("TWD")
-  material        String?  // 材質
-  style           String?  // 風格標籤
-
-  // 尺寸與重量
-  width           Float?   // 寬度 (cm)
-  height          Float?   // 高度 (cm)
-  depth           Float?   // 深度 (cm)
-  weight          Float?   // 重量 (kg)
-
-  // 圖片與分類
-  images          String   // JSON array: ["url1", "url2", ...]
-  category        String
-  tags            String?  // JSON array: ["modern", "wooden", ...]
-
-  // 評價與銷售數據（爬蟲取得）
-  rating          Float?   @default(0)
-  reviews         Int?     @default(0)
-  sold            Int?     @default(0)
-
-  // 物流資訊
-  shipTo          String?  // JSON array: ["TW", "US", ...]
-  flatPack        Boolean? @default(false) // 是否可壓縮包裝
-  warranty        String?  // 保固說明
-
-  // 外部連結
-  externalUrl     String?  // 原始商品網址
-  source          String?  // 來源平台 (ikea, taobao, etc.)
-
-  // AI 評分系統（自動計算）
-  popularityScore Float?   @default(0)    // 熱門度分數 (0-100)
-  durabilityRisk  Float?   @default(50)   // 耐用風險 (0-100, 越低越好)
-  shippingRisk    Float?   @default(50)   // 運輸風險 (0-100, 越低越好)
-  sizeMatchScore  Float?   @default(0)    // 尺寸匹配分數 (動態計算)
-
-  // 上架狀態
-  published       Boolean  @default(false) // 是否已上架（預設未上架）
-  publishedAt     DateTime? // 上架時間
-
-  // 時間戳記
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-
-  // 關聯
-  detectedItems   DetectedItem[]
+enum ProductStatus {
+  DRAFT
+  APPROVED
+  HIDDEN
 }
 
-// AI 設計場景（整合 AIDesign，增強版）
+enum RawProductStatus {
+  PENDING
+  MAPPED
+  REJECTED
+}
+
+model Vendor {
+  id          Int           @id @default(autoincrement())
+  name        String
+  website     String?
+  apiType     String?
+  products    Product[]
+  rawProducts RawProduct[]
+  createdAt   DateTime      @default(now())
+}
+
+model Product {
+  id           Int           @id @default(autoincrement())
+  vendor       Vendor        @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  vendorId     Int
+  rawProductId Int?
+  rawProduct   RawProduct?   @relation("RawProductItems", fields: [rawProductId], references: [id])
+  externalId   String?
+  title        String
+  slug         String        @unique
+  description  String?
+  tags         String?
+  source       String?
+  price        Int
+  currency     String
+  category     String        @default("general")
+  mainImageUrl String
+  status       ProductStatus @default(DRAFT)
+  widthCm      Float?
+  depthCm      Float?
+  heightCm     Float?
+  styleTags    String[]      @default([])
+  material     String?
+  weightKg     Float?
+  shipTo       String?
+  flatPack     Boolean?      @default(false)
+  warranty     String?
+  imagesJson   String        @default("[]")
+  rating       Float?        @default(4.5)
+  reviews      Int?          @default(0)
+  sold         Int?          @default(0)
+  popularityScore Float?     @default(0)
+  durabilityRisk  Float?     @default(50)
+  shippingRisk    Float?     @default(50)
+  sizeMatchScore  Float?     @default(0)
+  officialUrl  String?
+  publishedAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  images        ProductImage[]
+  detectedItems DetectedItem[]
+}
+
+model ProductImage {
+  id        Int     @id @default(autoincrement())
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId Int
+  url       String
+  isMain    Boolean @default(false)
+  sortOrder Int     @default(0)
+  createdAt DateTime @default(now())
+}
+
+model RawProduct {
+  id            Int              @id @default(autoincrement())
+  vendor        Vendor           @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  vendorId      Int
+  sourceUrl     String
+  rawPayload    Json
+  status        RawProductStatus @default(PENDING)
+  notes         String?
+  createdAt     DateTime         @default(now())
+  mappedProducts Product[]       @relation("RawProductItems")
+}
+
 model Scene {
   id                String   @id @default(cuid())
   userId            String
-
-  // 輸入資料
-  inputImage        String   // 使用者上傳的房間照片
-  roomWidth         Float?   // 房間尺寸
+  inputImage        String
+  roomWidth         Float?
   roomHeight        Float?
   roomDepth         Float?
-
-  // 使用者偏好
-  selectedStyle     String   // 風格偏好
-  selectedBudgetMin Float    // 預算範圍
+  selectedStyle     String
+  selectedBudgetMin Float
   selectedBudgetMax Float
-  colorPreferences  String?  // JSON array
-  materialPrefs     String?  // JSON array: ["wood", "metal", ...]
-
-  // AI 生成結果
-  generatedImages   String   // JSON array: [{url, variant, resolution}, ...]
-
-  // 關聯的偵測家具
-  detectedItems     DetectedItem[]
-
-  // 時間戳記
+  colorPreferences  String?
+  materialPrefs     String?
+  generatedImages   String
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
-  user              User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  detectedItems DetectedItem[]
 }
 
-// 偵測到的家具項目（含邊界框與信心度）
 model DetectedItem {
   id              String   @id @default(cuid())
   sceneId         String
-  productId       String
-
-  // 邊界框（百分比座標）
-  bbox            String   // JSON: {x, y, width, height}
-
-  // AI 信心度
-  confidence      Float    @default(0) // 0-1
-
-  // 使用者選擇的預算版本
-  selectedVariant String?  // 'budget' | 'standard' | 'premium'
-
-  // 預算替代品 ID
+  productId       Int
+  bbox            String
+  confidence      Float    @default(0)
+  selectedVariant String?
   budgetAltId     String?
   premiumAltId    String?
-
-  // 評分快照（當時的評分）
-  scoreSnapshot   String?  // JSON: {popularity, durability, shipping, sizeMatch}
-
+  scoreSnapshot   String?
   createdAt       DateTime @default(now())
 
-  scene           Scene @relation(fields: [sceneId], references: [id], onDelete: Cascade)
-  product         Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  scene   Scene   @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 }
 
-// 爬蟲任務記錄
 model CrawlerJob {
-  id          String   @id @default(cuid())
-  source      String   // 來源平台
-  status      String   // 'pending' | 'running' | 'completed' | 'failed'
-  startedAt   DateTime?
-  completedAt DateTime?
-  productsFound Int?   @default(0)
-  errorMessage String?
-
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id            String   @id @default(cuid())
+  source        String
+  status        String
+  startedAt     DateTime?
+  completedAt   DateTime?
+  productsFound Int      @default(0)
+  errorMessage  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }

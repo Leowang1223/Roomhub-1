@@ -2,11 +2,15 @@
 
 import { IkeaCrawler } from './IkeaCrawler'
 import { MockCrawler } from './MockCrawler'
+import { PChomeCrawler } from './PChomeCrawler'
+import { MomoCrawler } from './MomoCrawler'
 import type { CrawlerResult } from '@/types/crawler'
 
 export { BaseCrawler } from './BaseCrawler'
 export { IkeaCrawler } from './IkeaCrawler'
 export { MockCrawler } from './MockCrawler'
+export { PChomeCrawler } from './PChomeCrawler'
+export { MomoCrawler } from './MomoCrawler'
 
 /**
  * 爬蟲管理器 - 統一管理所有爬蟲
@@ -23,11 +27,13 @@ export class CrawlerManager {
    * 註冊所有可用的爬蟲
    */
   private registerCrawlers(): void {
-    this.crawlers.set('ikea', IkeaCrawler)
-    this.crawlers.set('mock', MockCrawler)
+    this.crawlers.set('mock', MockCrawler) // 測試用
+    this.crawlers.set('ikea', IkeaCrawler) // IKEA Taiwan
+    this.crawlers.set('pchome', PChomeCrawler) // PChome 24h
+    this.crawlers.set('momo', MomoCrawler) // Momo 購物網
     // 未來可以在這裡添加更多爬蟲
     // this.crawlers.set('taobao', TaobaoCrawler)
-    // this.crawlers.set('amazon', AmazonCrawler)
+    // this.crawlers.set('特力屋', TestRiteCrawler)
   }
 
   /**
